@@ -1,0 +1,1572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>EvidenceChain | Digital Evidence Protection By M.Adeeb Ali Full Stack Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root{
+ --bg:#080d18;
+ --panel:#101827;
+ --panel2:#151f30;
+ --panel3:#1b293c;
+ --border:rgba(148,163,184,.13);
+ --text:#e9f0fa;
+ --muted:#8493a9;
+ --blue:#4388ff;
+ --cyan:#38d9d1;
+ --green:#29d69a;
+ --red:#ff6579;
+ --yellow:#f6c75b;
+ --purple:#a78bfa;
+ --radius:16px;
+ --shadow:0 18px 55px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--cyan);outline-offset:3px
+}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:255px;
+ background:#0b1220;
+ border-right:1px solid var(--border);
+ position:fixed;inset:0 auto 0 0;
+ display:flex;flex-direction:column;
+ z-index:20;
+ padding:25px 16px;
+ transition:.3s;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 30px}
+.brand-icon{
+ width:42px;height:42px;border-radius:13px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#397cff,#23c9c5);
+ font-size:19px;color:white;
+ box-shadow:0 5px 25px #2875e944;
+}
+.brand h2{font:700 19px 'Space Grotesk';letter-spacing:-.6px}
+.brand span{color:var(--cyan)}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:3px}
+.nav-label{font-size:10px;color:#64748b;letter-spacing:1.5px;font-weight:800;padding:16px 12px 9px}
+.nav-item{
+ display:flex;align-items:center;gap:13px;
+ width:100%;border:0;background:transparent;
+ color:#8998ad;padding:12px 13px;border-radius:10px;
+ text-align:left;font-size:13px;font-weight:600;
+ transition:.2s;margin:2px 0;
+}
+.nav-item i{width:18px;text-align:center;font-size:15px}
+.nav-item:hover{background:#172337;color:white}
+.nav-item.active{background:linear-gradient(100deg,#2563eb32,#22d3ee12);color:#75a9ff}
+.nav-item.active i{color:var(--cyan)}
+.nav-count{margin-left:auto;background:#25354a;padding:3px 7px;border-radius:6px;font-size:10px}
+.sidebar-bottom{margin-top:auto}
+.system-card{
+ background:#121e30;border:1px solid var(--border);
+ padding:14px;border-radius:12px;margin-bottom:14px;
+}
+.system-card .live{color:var(--green);font-size:11px;font-weight:700}
+.system-card p{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6}
+.profile{display:flex;align-items:center;gap:10px;padding:12px 7px;border-top:1px solid var(--border)}
+.avatar{width:37px;height:37px;background:#294a75;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#9bc5ff}
+.profile strong{font-size:12px;display:block}
+.profile small{font-size:10px;color:var(--muted)}
+.main{margin-left:255px;width:calc(100% - 255px);min-height:100vh}
+.topbar{
+ height:76px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 34px;background:#0b1220e8;
+ position:sticky;top:0;z-index:10;backdrop-filter:blur(18px);
+}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.breadcrumb strong{color:white;margin-left:7px}
+.top-actions{display:flex;align-items:center;gap:12px}
+.top-date{font-size:11px;color:var(--muted);margin-right:9px}
+.icon-btn{
+ width:38px;height:38px;border-radius:10px;
+ background:var(--panel);border:1px solid var(--border);
+ color:#a9b7ca;position:relative;
+}
+.icon-btn:hover{background:var(--panel3);color:white}
+.mobile-menu{display:none}
+.content{max-width:1550px;margin:auto;padding:30px 34px 55px}
+.page{display:none;animation:fadeUp .35s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.heading{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;margin-bottom:26px;flex-wrap:wrap;
+}
+.heading h1{font:700 27px 'Space Grotesk';letter-spacing:-1px}
+.heading p{font-size:12px;color:var(--muted);margin-top:7px}
+.btn{
+ border:0;border-radius:9px;padding:11px 16px;
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ font-size:12px;font-weight:700;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn-primary{background:linear-gradient(120deg,#3478f6,#2361dc);color:white;box-shadow:0 5px 20px #3478f633}
+.btn-secondary{background:#1b2b40;color:#d8e6fa;border:1px solid var(--border)}
+.btn-danger{background:#3a1d2a;color:#ff8a9a;border:1px solid #ff657933}
+.btn-success{background:#123c34;color:#61e4b2}
+.btn-sm{padding:8px 11px;font-size:11px}
+.stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:15px;margin-bottom:20px;
+}
+.stat-card{
+ background:linear-gradient(145deg,#131f30,#101827);
+ border:1px solid var(--border);border-radius:var(--radius);
+ padding:20px;position:relative;overflow:hidden;
+}
+.stat-card:after{
+ content:"";position:absolute;width:100px;height:100px;border-radius:50%;
+ background:var(--glow,#4388ff);filter:blur(75px);opacity:.17;right:-25px;top:-35px
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:var(--iconbg);color:var(--icon);font-size:16px}
+.stat-change{font-size:10px;color:var(--green)}
+.stat-card h2{font:700 30px 'Space Grotesk';margin-top:17px}
+.stat-card p{font-size:11px;color:var(--muted);margin-top:4px}
+.grid-main{display:grid;grid-template-columns:1.65fr 1fr;gap:17px;margin-bottom:18px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.panel-head{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:18px 20px;border-bottom:1px solid var(--border);gap:10px
+}
+.panel-head h3{font:600 14px 'Space Grotesk'}
+.panel-head p{font-size:10px;color:var(--muted);margin-top:5px}
+.panel-body{padding:19px 20px}
+.text-link{border:0;background:transparent;color:#71a9ff;font-size:11px;font-weight:700}
+.text-link:hover{color:var(--cyan)}
+.chart-wrap{height:205px;position:relative}
+canvas{width:100%;height:100%}
+.legend{display:flex;gap:17px;font-size:10px;color:var(--muted);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.activity-list{display:flex;flex-direction:column;gap:19px}
+.activity{display:flex;gap:12px;position:relative}
+.activity:not(:last-child):before{
+ content:"";position:absolute;left:16px;top:35px;bottom:-17px;width:1px;background:#29384d
+}
+.activity-icon{width:33px;height:33px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;font-size:12px}
+.activity-info{min-width:0}
+.activity-info strong{font-size:11px;display:block}
+.activity-info p{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+.activity-info time{font-size:9px;color:#64748b;display:block;margin-top:4px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;padding:13px 17px;font-size:9px;color:#75869e;text-transform:uppercase;letter-spacing:1px;font-weight:700;background:#111b2a}
+td{padding:14px 17px;border-top:1px solid var(--border);font-size:11px;color:#c4d1e0}
+tbody tr:hover{background:#17243866}
+.id-cell{font:600 10px 'Space Grotesk';color:#76aaff}
+.evidence-name{display:flex;align-items:center;gap:10px}
+.file-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:8px;background:#20334b;color:#83b7ff}
+.evidence-name strong{display:block;font-size:11px}
+.evidence-name small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 9px;font-size:9px;font-weight:700}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.verified{background:#14372f;color:#53d9a8}
+.pending{background:#3b3020;color:#f3c76a}
+.flagged{background:#40202c;color:#ff7588}
+.neutral{background:#233248;color:#9cb0c9}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.searchbox{position:relative;flex:1;min-width:190px}
+.searchbox i{position:absolute;left:13px;top:13px;color:#74849a;font-size:12px}
+.searchbox input{padding-left:37px!important}
+.field,.searchbox input,select,textarea{
+ width:100%;background:#0c1523;color:#e5edf8;
+ border:1px solid #29374a;border-radius:9px;
+ padding:11px 12px;font-size:11px;
+}
+.field:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none}
+select option{background:#111b2a}
+textarea{resize:vertical;min-height:85px;line-height:1.6}
+.empty{padding:45px 20px;text-align:center;color:var(--muted)}
+.empty i{font-size:28px;margin-bottom:13px;color:#425773}
+.empty h3{color:#dbe6f5;font-size:14px;margin-bottom:7px}
+.empty p{font-size:11px}
+.ledger-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.block-card{padding:17px;background:#121e30;border:1px solid var(--border);border-radius:12px;position:relative}
+.block-card:before{content:"";position:absolute;left:-8px;top:30px;width:8px;height:1px;background:var(--cyan)}
+.block-top{display:flex;justify-content:space-between;align-items:center}
+.block-number{font:700 15px 'Space Grotesk';color:var(--cyan)}
+.block-card p{font-size:10px;color:var(--muted);margin-top:12px}
+.hash{font:10px monospace;color:#8ca7c9;overflow-wrap:anywhere;background:#0b1421;padding:9px;border-radius:7px;margin-top:10px;line-height:1.7}
+.block-meta{display:flex;justify-content:space-between;gap:10px;font-size:9px;color:var(--muted);margin-top:12px}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.case-card{padding:19px;background:var(--panel);border:1px solid var(--border);border-radius:14px;transition:.2s}
+.case-card:hover{border-color:#397bcb;transform:translateY(-3px)}
+.case-code{color:var(--cyan);font:700 10px 'Space Grotesk'}
+.case-card h3{font:600 15px 'Space Grotesk';margin:12px 0 7px}
+.case-card p{font-size:10px;color:var(--muted);line-height:1.7}
+.case-footer{border-top:1px solid var(--border);margin-top:17px;padding-top:13px;display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.verify-box{max-width:850px;margin:0 auto;background:var(--panel);border:1px solid var(--border);padding:28px;border-radius:18px}
+.verify-box h2{font:600 20px 'Space Grotesk';margin-bottom:8px}
+.verify-box>p{color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:23px}
+.verify-result{margin-top:20px;padding:17px;border-radius:12px;display:none}
+.verify-result.show{display:block;animation:fadeUp .3s}
+.verify-result.good{background:#10352d;border:1px solid #29d69a55}
+.verify-result.bad{background:#3c1d2b;border:1px solid #ff657955}
+.result-title{font-size:13px;font-weight:800}
+.verify-result p{font-size:11px;margin-top:8px;line-height:1.7;color:#c6d3df}
+.timeline{padding:5px 0}
+.timeline-item{display:flex;gap:15px;position:relative;padding-bottom:25px}
+.timeline-item:not(:last-child):before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:1px;background:#34445a}
+.timeline-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#20364f;color:var(--cyan);z-index:1}
+.timeline-content{flex:1}
+.timeline-content strong{font-size:11px}
+.timeline-content p{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.6}
+.timeline-content small{font-size:9px;color:#6f829b;display:block;margin-top:6px}
+.modal-backdrop{
+ position:fixed;inset:0;background:#030813cc;backdrop-filter:blur(7px);
+ z-index:100;display:none;align-items:center;justify-content:center;padding:15px;
+}
+.modal-backdrop.open{display:flex}
+.modal{width:min(590px,100%);max-height:90vh;overflow:auto;background:#111c2c;border:1px solid #34445a;border-radius:17px;box-shadow:var(--shadow);animation:fadeUp .25s}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:19px 22px;border-bottom:1px solid var(--border)}
+.modal-head h3{font:600 16px 'Space Grotesk'}
+.close{background:transparent;color:#94a3b8;border:0;font-size:20px}
+.modal-body{padding:21px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;color:#aab9cd;font-size:10px;font-weight:700;margin-bottom:8px}
+.form-group small{display:block;color:#73849b;font-size:9px;margin-top:6px;line-height:1.5}
+.full{grid-column:1/-1}
+.file-drop{border:1px dashed #3d5575;border-radius:11px;padding:21px;text-align:center;background:#0c1726;cursor:pointer}
+.file-drop i{font-size:23px;color:var(--cyan);margin-bottom:10px}
+.file-drop p{font-size:11px;color:#c5d3e5}
+.file-drop small{color:var(--muted);font-size:9px}
+.modal-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:12px;padding-top:16px;border-top:1px solid var(--border)}
+.toast-area{position:fixed;right:20px;bottom:20px;z-index:200;display:flex;flex-direction:column;gap:9px}
+.toast{background:#19283b;border:1px solid #40536d;color:white;padding:13px 17px;border-radius:11px;font-size:11px;box-shadow:var(--shadow);animation:fadeUp .3s;max-width:340px}
+.toast i{color:var(--green);margin-right:8px}
+.toast.error i{color:var(--red)}
+.integrity-banner{display:flex;gap:12px;align-items:center;padding:15px;background:#12362e;border:1px solid #29d69a44;border-radius:12px;margin-bottom:18px}
+.integrity-banner i{color:var(--green);font-size:18px}
+.integrity-banner strong{font-size:11px;display:block}
+.integrity-banner p{font-size:10px;color:#a4cdbf;margin-top:4px}
+footer{text-align:center;color:#53647a;font-size:9px;padding:22px 0 5px}
+@media(max-width:1100px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid-main{grid-template-columns:1fr}
+ .case-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0);box-shadow:20px 0 70px #0009}
+ .main{margin-left:0;width:100%}
+ .mobile-menu{display:grid}
+ .topbar{padding:0 15px;height:65px}
+ .content{padding:22px 15px 40px}
+ .top-date{display:none}
+ .heading h1{font-size:22px}
+ .ledger-grid{grid-template-columns:1fr}
+ .case-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .verify-box{padding:19px}
+}
+@media(max-width:430px){
+ .stats{gap:9px}
+ .stat-card{padding:14px}
+ .stat-card h2{font-size:24px}
+ .stat-card p{font-size:10px}
+ .stat-icon{width:32px;height:32px}
+ .heading .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+  <div>
+   <h2>Evidence<span>Chain</span></h2>
+   <small>INTEGRITY MANAGEMENT By M.Adeeb Ali Full Stack Developer</small>
+  </div>
+ </div>
+
+ <div class="nav-label">WORKSPACE</div>
+ <button class="nav-item active" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+ <button class="nav-item" data-page="evidence"><i class="fa-solid fa-folder-open"></i> Evidence Vault <span class="nav-count" id="navEvidence">0</span></button>
+ <button class="nav-item" data-page="cases"><i class="fa-solid fa-briefcase"></i> Case Management</button>
+ <button class="nav-item" data-page="ledger"><i class="fa-solid fa-link"></i> Blockchain Ledger</button>
+
+ <div class="nav-label">SECURITY CENTER</div>
+ <button class="nav-item" data-page="verify"><i class="fa-solid fa-fingerprint"></i> Verify Integrity</button>
+ <button class="nav-item" data-page="activity"><i class="fa-solid fa-clock-rotate-left"></i> Audit Trail</button>
+
+ <div class="nav-label">SYSTEM</div>
+ <button class="nav-item" id="exportBtn"><i class="fa-solid fa-file-export"></i> Export Records</button>
+ <button class="nav-item" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset Demo Data</button>
+
+ <div class="sidebar-bottom">
+  <div class="system-card">
+   <div class="live"><i class="fa-solid fa-circle"></i> SYSTEM OPERATIONAL</div>
+   <p>Local cryptographic ledger is active. Records are maintained in this browser.</p>
+  </div>
+  <div class="profile">
+   <div class="avatar">AD</div>
+   <div><strong>System Administrator</strong><small>Admin Workspace</small></div>
+  </div>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div class="row" style="display:flex;align-items:center;gap:12px">
+   <button class="icon-btn mobile-menu" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+   <div class="breadcrumb">EvidenceChain / <strong id="breadcrumb">Dashboard</strong></div>
+  </div>
+  <div class="top-actions">
+   <span class="top-date" id="topDate"></span>
+   <button class="icon-btn" id="verifyQuick" title="Verify ledger"><i class="fa-solid fa-shield-check"></i></button>
+   <button class="icon-btn" id="addQuick" title="Register evidence"><i class="fa-solid fa-plus"></i></button>
+  </div>
+ </header>
+
+ <div class="content">
+
+ <!-- DASHBOARD -->
+ <section class="page active" id="dashboard">
+  <div class="heading">
+   <div>
+    <h1>Security Overview <span style="color:var(--cyan)">.</span></h1>
+    <p>Monitor digital evidence, chain of custody and record integrity.</p>
+   </div>
+   <button class="btn btn-primary" onclick="openEvidenceModal()"><i class="fa-solid fa-plus"></i> Register Evidence</button>
+  </div>
+
+  <div class="integrity-banner">
+   <i class="fa-solid fa-shield-halved"></i>
+   <div><strong id="integrityTitle">Ledger verification pending</strong><p id="integrityText">Run an integrity check to inspect the local audit chain.</p></div>
+   <button class="btn btn-success btn-sm" style="margin-left:auto" onclick="verifyLedger()">Verify Now</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat-card" style="--glow:#4388ff;--iconbg:#1a3557;--icon:#71aaff">
+    <div class="stat-top"><div class="stat-icon"><i class="fa-solid fa-folder-closed"></i></div><span class="stat-change">● Records</span></div>
+    <h2 id="statEvidence">0</h2><p>Total registered evidence</p>
+   </div>
+   <div class="stat-card" style="--glow:#29d69a;--iconbg:#143b34;--icon:#51dfb0">
+    <div class="stat-top"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><span class="stat-change">● Integrity</span></div>
+    <h2 id="statVerified">0</h2><p>Evidence integrity verified</p>
+   </div>
+   <div class="stat-card" style="--glow:#a78bfa;--iconbg:#30264f;--icon:#bba4ff">
+    <div class="stat-top"><div class="stat-icon"><i class="fa-solid fa-link"></i></div><span class="stat-change">● Ledger</span></div>
+    <h2 id="statBlocks">0</h2><p>Recorded ledger blocks</p>
+   </div>
+   <div class="stat-card" style="--glow:#f6c75b;--iconbg:#45391e;--icon:#f6c75b">
+    <div class="stat-top"><div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div><span class="stat-change">● Cases</span></div>
+    <h2 id="statCases">0</h2><p>Active case files</p>
+   </div>
+  </div>
+
+  <div class="grid-main">
+   <div class="panel">
+    <div class="panel-head"><div><h3>Evidence Registration Analytics</h3><p>Evidence records created over the last seven days</p></div><span style="font-size:10px;color:var(--cyan)">LIVE DATA</span></div>
+    <div class="panel-body">
+     <div class="chart-wrap"><canvas id="analyticsChart"></canvas></div>
+     <div class="legend"><span><i class="dot"></i> Evidence registered</span></div>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-head"><div><h3>Recent Activity</h3><p>Latest system operations</p></div><button class="text-link" onclick="navigate('activity')">View all</button></div>
+    <div class="panel-body"><div class="activity-list" id="recentActivity"></div></div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-head"><div><h3>Recently Registered Evidence</h3><p>Latest entries in the evidence vault</p></div><button class="text-link" onclick="navigate('evidence')">View all records →</button></div>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Evidence</th><th>Evidence ID</th><th>Case</th><th>Custodian</th><th>Integrity</th><th>Action</th></tr></thead>
+    <tbody id="dashboardTable"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <!-- EVIDENCE -->
+ <section class="page" id="evidence">
+  <div class="heading">
+   <div><h1>Evidence Vault</h1><p>Register, organize and inspect protected evidence records.</p></div>
+   <button class="btn btn-primary" onclick="openEvidenceModal()"><i class="fa-solid fa-plus"></i> New Evidence</button>
+  </div>
+  <div class="toolbar">
+   <div class="searchbox"><i class="fa-solid fa-search"></i><input id="evidenceSearch" placeholder="Search evidence ID, name or case..."></div>
+   <select id="evidenceFilter" style="width:155px"><option value="">All Categories</option><option>Document</option><option>Image</option><option>Video</option><option>Audio</option><option>Other</option></select>
+   <select id="evidenceStatus" style="width:145px"><option value="">All Statuses</option><option value="verified">Verified</option><option value="flagged">Flagged</option></select>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>Registered Evidence</h3><p id="evidenceCount">0 records</p></div><span class="status verified">LOCAL VAULT</span></div>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Evidence Details</th><th>Evidence ID</th><th>Category</th><th>Case ID</th><th>Custodian</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody id="evidenceTable"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <!-- CASES -->
+ <section class="page" id="cases">
+  <div class="heading">
+   <div><h1>Case Management</h1><p>Organize investigations and associate evidence with case records.</p></div>
+   <button class="btn btn-primary" onclick="openCaseModal()"><i class="fa-solid fa-plus"></i> Create Case</button>
+  </div>
+  <div class="toolbar"><div class="searchbox"><i class="fa-solid fa-search"></i><input id="caseSearch" placeholder="Search case title or ID..."></div></div>
+  <div class="case-grid" id="caseGrid"></div>
+ </section>
+
+ <!-- LEDGER -->
+ <section class="page" id="ledger">
+  <div class="heading">
+   <div><h1>Blockchain Ledger</h1><p>Inspect sequential hash-linked records and their audit history.</p></div>
+   <button class="btn btn-secondary" onclick="verifyLedger()"><i class="fa-solid fa-shield-check"></i> Verify Chain</button>
+  </div>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+   <div class="stat-card"><div class="stat-icon" style="--iconbg:#173c36;--icon:#50dfb0"><i class="fa-solid fa-cubes"></i></div><h2 id="ledgerCount">0</h2><p>Total blocks</p></div>
+   <div class="stat-card"><div class="stat-icon" style="--iconbg:#193657;--icon:#72aaff"><i class="fa-solid fa-fingerprint"></i></div><h2 style="font-size:17px" id="ledgerAlgorithm">SHA-256</h2><p>Hash algorithm</p></div>
+   <div class="stat-card"><div class="stat-icon" style="--iconbg:#392d52;--icon:#bba4ff"><i class="fa-solid fa-link"></i></div><h2 style="font-size:17px" id="ledgerState">Local chain</h2><p>Ledger environment</p></div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>Cryptographic Block Explorer</h3><p>Each block references the previous block hash.</p></div><span class="status verified">HASH-LINKED</span></div>
+   <div class="panel-body"><div class="ledger-grid" id="ledgerGrid"></div></div>
+  </div>
+ </section>
+
+ <!-- VERIFY -->
+ <section class="page" id="verify">
+  <div class="heading"><div><h1>Integrity Verification</h1><p>Check whether evidence metadata and ledger links match their original hashes.</p></div></div>
+  <div class="verify-box">
+   <div style="width:55px;height:55px;border-radius:16px;background:#1a3552;display:grid;place-items:center;color:var(--cyan);font-size:23px;margin-bottom:19px"><i class="fa-solid fa-fingerprint"></i></div>
+   <h2>Cryptographic Verification Center</h2>
+   <p>Recalculate evidence hashes and compare them against registered values. You can also validate the entire hash-linked ledger.</p>
+   <div class="form-group"><label>SELECT EVIDENCE RECORD</label><select id="verifySelect"><option value="">Select an evidence record</option></select></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="verifySelected()"><i class="fa-solid fa-shield-halved"></i> Verify Evidence</button>
+    <button class="btn btn-secondary" onclick="verifyLedger()"><i class="fa-solid fa-link"></i> Verify Entire Ledger</button>
+   </div>
+   <div class="verify-result" id="verifyResult"></div>
+   <div style="border-top:1px solid var(--border);margin-top:23px;padding-top:19px">
+    <h3 style="font:600 13px 'Space Grotesk';margin-bottom:13px">Verification Method</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+     <div><div class="status verified">SHA-256</div><p style="font-size:10px;color:var(--muted);margin-top:9px;line-height:1.6">Evidence content is represented by a cryptographic digest.</p></div>
+     <div><div class="status neutral">HASH CHAIN</div><p style="font-size:10px;color:var(--muted);margin-top:9px;line-height:1.6">Each ledger entry includes the preceding block hash.</p></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ACTIVITY -->
+ <section class="page" id="activity">
+  <div class="heading"><div><h1>Audit Trail</h1><p>Chronological overview of evidence registrations and custody events.</p></div><button class="btn btn-secondary" onclick="exportData()"><i class="fa-solid fa-download"></i> Export Audit</button></div>
+  <div class="toolbar"><div class="searchbox"><i class="fa-solid fa-search"></i><input id="activitySearch" placeholder="Search activities..."></div></div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>System Activity Log</h3><p>Recorded operational history</p></div><span class="status verified">AUDIT LOG</span></div>
+   <div class="panel-body"><div class="timeline" id="activityTimeline"></div></div>
+  </div>
+ </section>
+
+ <footer>EvidenceChain © 2026 · Digital Evidence Integrity Management · Browser Prototype</footer>
+ </div>
+</main>
+</div>
+
+<!-- EVIDENCE MODAL -->
+<div class="modal-backdrop" id="evidenceModal">
+ <div class="modal">
+  <div class="modal-head"><h3><i class="fa-solid fa-shield-halved" style="color:var(--cyan);margin-right:8px"></i> Register New Evidence</h3><button class="close" onclick="closeModal('evidenceModal')">×</button></div>
+  <form id="evidenceForm" class="modal-body">
+   <div class="form-grid">
+    <div class="form-group"><label>Evidence Title *</label><input class="field" name="title" required maxlength="100" placeholder="e.g. Digital document"></div>
+    <div class="form-group"><label>Evidence Category *</label><select name="category" required><option value="">Select category</option><option>Document</option><option>Image</option><option>Video</option><option>Audio</option><option>Other</option></select></div>
+    <div class="form-group"><label>Associated Case *</label><select name="caseId" id="evidenceCase" required></select></div>
+    <div class="form-group"><label>Current Custodian *</label><input class="field" name="custodian" required placeholder="Officer / staff name"></div>
+    <div class="form-group"><label>Officer ID</label><input class="field" name="officerId" placeholder="OFF-001"></div>
+    <div class="form-group"><label>Evidence Reference</label><input class="field" name="reference" placeholder="External reference number"></div>
+    <div class="form-group full"><label>Evidence Description *</label><textarea name="description" required maxlength="1000" placeholder="Describe the evidence and its context..."></textarea></div>
+    <div class="form-group full">
+     <label>Digital Evidence File (Optional)</label>
+     <label class="file-drop" for="evidenceFile" style="display:block">
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      <p id="fileName">Choose a file to calculate its SHA-256 hash</p>
+      <small>File contents are hashed locally. The original file is not uploaded to a server or stored by this demo.</small>
+     </label>
+     <input type="file" id="evidenceFile" hidden>
+    </div>
+   </div>
+   <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('evidenceModal')">Cancel</button><button class="btn btn-primary" type="submit" id="evidenceSubmit"><i class="fa-solid fa-lock"></i> Register & Hash</button></div>
+  </form>
+ </div>
+</div>
+
+<!-- CASE MODAL -->
+<div class="modal-backdrop" id="caseModal">
+ <div class="modal">
+  <div class="modal-head"><h3><i class="fa-solid fa-briefcase" style="color:var(--cyan);margin-right:8px"></i> Create Investigation Case</h3><button class="close" onclick="closeModal('caseModal')">×</button></div>
+  <form id="caseForm" class="modal-body">
+   <div class="form-group"><label>Case Title *</label><input class="field" name="title" required placeholder="Investigation title"></div>
+   <div class="form-grid">
+    <div class="form-group"><label>Case Type *</label><select name="type" required><option value="">Select type</option><option>Digital Investigation</option><option>Forensic Analysis</option><option>Document Examination</option><option>General Investigation</option></select></div>
+    <div class="form-group"><label>Lead Investigator *</label><input class="field" name="investigator" required placeholder="Officer name"></div>
+   </div>
+   <div class="form-group"><label>Case Description</label><textarea name="description" placeholder="Case summary..."></textarea></div>
+   <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('caseModal')">Cancel</button><button class="btn btn-primary">Create Case</button></div>
+  </form>
+ </div>
+</div>
+
+<!-- CUSTODY MODAL -->
+<div class="modal-backdrop" id="custodyModal">
+ <div class="modal">
+  <div class="modal-head"><h3><i class="fa-solid fa-arrows-rotate" style="color:var(--cyan);margin-right:8px"></i> Record Custody Transfer</h3><button class="close" onclick="closeModal('custodyModal')">×</button></div>
+  <form id="custodyForm" class="modal-body">
+   <input type="hidden" name="evidenceId" id="custodyEvidenceId">
+   <div class="form-group"><label>Evidence</label><input class="field" id="custodyEvidenceName" disabled></div>
+   <div class="form-grid">
+    <div class="form-group"><label>From Custodian *</label><input class="field" name="from" required></div>
+    <div class="form-group"><label>To Custodian *</label><input class="field" name="to" required></div>
+    <div class="form-group"><label>Receiving Department</label><select name="department"><option>Forensic</option><option>Evidence Room</option><option>Police</option><option>Investigation</option><option>Other</option></select></div>
+    <div class="form-group"><label>Officer ID</label><input class="field" name="officerId" placeholder="OFF-001"></div>
+   </div>
+   <div class="form-group"><label>Transfer Notes *</label><textarea name="notes" required placeholder="Purpose and condition of the transfer..."></textarea></div>
+   <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('custodyModal')">Cancel</button><button class="btn btn-primary">Record Transfer</button></div>
+  </form>
+ </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop" id="detailModal">
+ <div class="modal">
+  <div class="modal-head"><h3>Evidence Record Details</h3><button class="close" onclick="closeModal('detailModal')">×</button></div>
+  <div class="modal-body" id="detailContent"></div>
+ </div>
+</div>
+
+<div class="toast-area" id="toastArea"></div>
+
+<script>
+"use strict";
+
+/* =========================================
+   EVIDENCECHAIN - APPLICATION CORE
+========================================= */
+
+const STORAGE_KEY = "evidencechain_pro_v1";
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
+
+const state = {
+ cases: [],
+ evidence: [],
+ blocks: [],
+ activities: []
+};
+
+const now = () => new Date().toISOString();
+
+const formatDate = value => {
+ const date = new Date(value);
+ return date.toLocaleString("en-US",{
+  month:"short",day:"numeric",year:"numeric",
+  hour:"2-digit",minute:"2-digit"
+ });
+};
+
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[char]);
+
+const shortHash = hash => hash ? hash.slice(0,17)+"..." : "Not available";
+
+function makeId(prefix){
+ return prefix+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+}
+
+async function sha256(value){
+ const bytes = new TextEncoder().encode(
+  typeof value === "string" ? value : JSON.stringify(value)
+ );
+ const digest = await crypto.subtle.digest("SHA-256",bytes);
+ return Array.from(new Uint8Array(digest))
+  .map(byte=>byte.toString(16).padStart(2,"0")).join("");
+}
+
+async function fileHash(file){
+ const buffer = await file.arrayBuffer();
+ const digest = await crypto.subtle.digest("SHA-256",buffer);
+ return Array.from(new Uint8Array(digest))
+  .map(byte=>byte.toString(16).padStart(2,"0")).join("");
+}
+
+function save(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+ }catch(error){
+  notify("Storage limit reached. Export your records and use smaller files.","error");
+ }
+}
+
+function load(){
+ try{
+  const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(data && Array.isArray(data.blocks)){
+   state.cases = data.cases || [];
+   state.evidence = data.evidence || [];
+   state.blocks = data.blocks || [];
+   state.activities = data.activities || [];
+   return;
+  }
+ }catch(error){
+  console.warn("Could not load saved records.",error);
+ }
+ state.cases=[];
+ state.evidence=[];
+ state.blocks=[];
+ state.activities=[];
+}
+
+function notify(message,type="success"){
+ const toast=document.createElement("div");
+ toast.className="toast"+(type==="error"?" error":"");
+ toast.innerHTML=`<i class="fa-solid ${type==="error"?"fa-circle-exclamation":"fa-circle-check"}"></i>${escapeHTML(message)}`;
+ $("#toastArea").appendChild(toast);
+ setTimeout(()=>toast.remove(),3500);
+}
+
+/* =========================================
+   HASH-LINKED LOCAL LEDGER
+========================================= */
+
+async function createBlock(type,data){
+ const previous=state.blocks.length
+  ? state.blocks[state.blocks.length-1].hash
+  : "0".repeat(64);
+
+ const block={
+  index:state.blocks.length,
+  id:makeId("BLK"),
+  timestamp:now(),
+  type,
+  data,
+  previousHash:previous,
+  hash:""
+ };
+
+ block.hash=await sha256({
+  index:block.index,
+  id:block.id,
+  timestamp:block.timestamp,
+  type:block.type,
+  data:block.data,
+  previousHash:block.previousHash
+ });
+
+ state.blocks.push(block);
+ save();
+ return block;
+}
+
+async function recordActivity(action,description,reference="SYSTEM"){
+ const activity={
+  id:makeId("ACT"),
+  action,
+  description,
+  reference,
+  timestamp:now()
+ };
+
+ state.activities.unshift(activity);
+
+ await createBlock("AUDIT_EVENT",{
+  activityId:activity.id,
+  action,
+  description,
+  reference,
+  timestamp:activity.timestamp
+ });
+
+ save();
+ renderAll();
+ return activity;
+}
+
+async function validateLedger(){
+ for(let i=0;i<state.blocks.length;i++){
+  const block=state.blocks[i];
+  const expectedPrevious=i===0?"0".repeat(64):state.blocks[i-1].hash;
+
+  if(block.previousHash!==expectedPrevious){
+   return {valid:false,index:i,reason:"Previous hash mismatch"};
+  }
+
+  const expected=await sha256({
+   index:block.index,
+   id:block.id,
+   timestamp:block.timestamp,
+   type:block.type,
+   data:block.data,
+   previousHash:block.previousHash
+  });
+
+  if(expected!==block.hash){
+   return {valid:false,index:i,reason:"Block hash mismatch"};
+  }
+ }
+ return {valid:true};
+}
+
+async function validateEvidence(item){
+ const expected=await sha256(item.integrityPayload);
+ return {
+  valid:expected===item.hash,
+  expected,
+  actual:item.hash
+ };
+}
+
+/* =========================================
+   DEMO DATA
+========================================= */
+
+async function initializeDemo(){
+ load();
+
+ if(state.blocks.length) return;
+
+ const caseOne={
+  id:"CASE-2026-001",
+  title:"Digital Documentation Review",
+  type:"Digital Investigation",
+  investigator:"Alex Morgan",
+  description:"Sample case for demonstrating digital evidence records.",
+  createdAt:now()
+ };
+
+ const caseTwo={
+  id:"CASE-2026-002",
+  title:"Document Integrity Assessment",
+  type:"Document Examination",
+  investigator:"Sarah Williams",
+  description:"Sample document examination and preservation case.",
+  createdAt:now()
+ };
+
+ state.cases=[caseOne,caseTwo];
+
+ const samples=[
+  {
+   id:"EVD-2026-001",
+   title:"Sample Investigation Report",
+   category:"Document",
+   caseId:caseOne.id,
+   custodian:"Alex Morgan",
+   officerId:"OFF-101",
+   reference:"REF-DOC-001",
+   description:"Demonstration record representing an investigation document.",
+   fileName:"sample-report.pdf",
+   fileSize:0,
+   fileDigest:await sha256("EvidenceChain demonstration document"),
+   createdAt:now()
+  },
+  {
+   id:"EVD-2026-002",
+   title:"Digital Image Record",
+   category:"Image",
+   caseId:caseTwo.id,
+   custodian:"Sarah Williams",
+   officerId:"OFF-102",
+   reference:"REF-IMG-002",
+   description:"Demonstration record representing an image evidence item.",
+   fileName:"sample-image.png",
+   fileSize:0,
+   fileDigest:await sha256("EvidenceChain demonstration image"),
+   createdAt:now()
+  }
+ ];
+
+ for(const item of samples){
+  item.integrityPayload={
+   id:item.id,title:item.title,category:item.category,
+   caseId:item.caseId,custodian:item.custodian,
+   officerId:item.officerId,reference:item.reference,
+   description:item.description,fileName:item.fileName,
+   fileSize:item.fileSize,fileDigest:item.fileDigest,
+   createdAt:item.createdAt
+  };
+  item.hash=await sha256(item.integrityPayload);
+  item.status="verified";
+  item.custody=[];
+  state.evidence.push(item);
+
+  await createBlock("EVIDENCE_REGISTERED",{
+   evidenceId:item.id,
+   evidenceHash:item.hash,
+   title:item.title,
+   caseId:item.caseId,
+   custodian:item.custodian
+  });
+
+  await recordActivity("Evidence Registered",
+   `${item.title} was registered in the evidence vault.`,item.id);
+ }
+
+ await recordActivity("System Initialized",
+  "EvidenceChain demonstration environment initialized.");
+ save();
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function navigate(page){
+ $$(".page").forEach(el=>el.classList.remove("active"));
+ $$(".nav-item[data-page]").forEach(el=>el.classList.remove("active"));
+
+ $("#"+page).classList.add("active");
+ document.querySelector(`[data-page="${page}"]`)?.classList.add("active");
+
+ const names={
+  dashboard:"Dashboard",evidence:"Evidence Vault",cases:"Case Management",
+  ledger:"Blockchain Ledger",verify:"Integrity Verification",activity:"Audit Trail"
+ };
+
+ $("#breadcrumb").textContent=names[page]||"Dashboard";
+ $("#sidebar").classList.remove("open");
+
+ if(page==="verify") updateVerifySelect();
+ if(page==="ledger") renderLedger();
+ if(page==="dashboard") drawChart();
+
+}
+
+$$(".nav-item[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>navigate(button.dataset.page));
+});
+
+$("#menuBtn").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+
+/* =========================================
+   MODALS
+========================================= */
+
+function openModal(id){$("#"+id).classList.add("open")}
+function closeModal(id){$("#"+id).classList.remove("open")}
+
+function openEvidenceModal(){
+ updateCaseSelect();
+ $("#evidenceForm").reset();
+ $("#fileName").textContent="Choose a file to calculate its SHA-256 hash";
+ openModal("evidenceModal");
+}
+
+function openCaseModal(){
+ $("#caseForm").reset();
+ openModal("caseModal");
+}
+
+$("#addQuick").addEventListener("click",openEvidenceModal);
+$("#verifyQuick").addEventListener("click",()=>{
+ navigate("verify");
+ verifyLedger();
+});
+
+$$(".modal-backdrop").forEach(backdrop=>{
+ backdrop.addEventListener("click",e=>{
+  if(e.target===backdrop)closeModal(backdrop.id);
+ });
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  $$(".modal-backdrop.open").forEach(el=>closeModal(el.id));
+ }
+});
+
+/* =========================================
+   EVIDENCE REGISTRATION
+========================================= */
+
+$("#evidenceFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ $("#fileName").textContent=file
+  ? `${file.name} · ${(file.size/1024).toFixed(1)} KB`
+  : "Choose a file to calculate its SHA-256 hash";
+});
+
+$("#evidenceForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const form=e.currentTarget;
+ const data=Object.fromEntries(new FormData(form).entries());
+ const file=$("#evidenceFile").files[0];
+
+ if(!state.cases.some(c=>c.id===data.caseId)){
+  notify("Please select a valid case.","error");
+  return;
+ }
+
+ const button=$("#evidenceSubmit");
+ button.disabled=true;
+ button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Calculating Hash...';
+
+ try{
+  const digest=file?await fileHash(file):await sha256("NO_FILE_"+makeId("DIGEST"));
+
+  const item={
+   id:makeId("EVD"),
+   title:data.title.trim(),
+   category:data.category,
+   caseId:data.caseId,
+   custodian:data.custodian.trim(),
+   officerId:data.officerId.trim(),
+   reference:data.reference.trim(),
+   description:data.description.trim(),
+   fileName:file?file.name:"",
+   fileSize:file?file.size:0,
+   fileDigest:digest,
+   createdAt:now(),
+   status:"verified",
+   custody:[]
+  };
+
+  item.integrityPayload={
+   id:item.id,
+   title:item.title,
+   category:item.category,
+   caseId:item.caseId,
+   custodian:item.custodian,
+   officerId:item.officerId,
+   reference:item.reference,
+   description:item.description,
+   fileName:item.fileName,
+   fileSize:item.fileSize,
+   fileDigest:item.fileDigest,
+   createdAt:item.createdAt
+  };
+
+  item.hash=await sha256(item.integrityPayload);
+
+  state.evidence.unshift(item);
+
+  await createBlock("EVIDENCE_REGISTERED",{
+   evidenceId:item.id,
+   evidenceHash:item.hash,
+   title:item.title,
+   caseId:item.caseId,
+   custodian:item.custodian
+  });
+
+  await recordActivity("Evidence Registered",
+   `${item.title} registered by ${item.custodian}.`,item.id);
+
+  closeModal("evidenceModal");
+  form.reset();
+  $("#fileName").textContent="Choose a file to calculate its SHA-256 hash";
+  renderAll();
+  notify("Evidence successfully registered and hashed.");
+
+ }catch(error){
+  console.error(error);
+  notify("Registration failed: "+error.message,"error");
+ }finally{
+  button.disabled=false;
+  button.innerHTML='<i class="fa-solid fa-lock"></i> Register & Hash';
+ }
+});
+
+/* =========================================
+   CASE MANAGEMENT
+========================================= */
+
+$("#caseForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+
+ const item={
+  id:makeId("CASE"),
+  title:data.title.trim(),
+  type:data.type,
+  investigator:data.investigator.trim(),
+  description:data.description.trim(),
+  createdAt:now()
+ };
+
+ state.cases.unshift(item);
+
+ await createBlock("CASE_CREATED",{
+  caseId:item.id,
+  title:item.title,
+  investigator:item.investigator
+ });
+
+ await recordActivity("Case Created",
+  `${item.title} created by ${item.investigator}.`,item.id);
+
+ closeModal("caseModal");
+ e.currentTarget.reset();
+ renderAll();
+ notify("New case created successfully.");
+});
+
+function updateCaseSelect(){
+ const options=state.cases.map(c=>
+  `<option value="${escapeHTML(c.id)}">${escapeHTML(c.id)} — ${escapeHTML(c.title)}</option>`
+ ).join("");
+
+ $("#evidenceCase").innerHTML=options||'<option value="">Create a case first</option>';
+}
+
+function renderCases(){
+ const search=($("#caseSearch")?.value||"").toLowerCase();
+
+ const list=state.cases.filter(c=>
+  (c.title+" "+c.id+" "+c.investigator).toLowerCase().includes(search)
+ );
+
+ $("#caseGrid").innerHTML=list.length?list.map(c=>{
+  const count=state.evidence.filter(e=>e.caseId===c.id).length;
+  return `
+  <article class="case-card">
+   <span class="case-code">${escapeHTML(c.id)}</span>
+   <h3>${escapeHTML(c.title)}</h3>
+   <p>${escapeHTML(c.description||"No case description provided.")}</p>
+   <div style="margin-top:13px"><span class="status neutral">${escapeHTML(c.type)}</span></div>
+   <div class="case-footer">
+    <span><i class="fa-solid fa-user"></i> ${escapeHTML(c.investigator)}</span>
+    <strong style="color:var(--cyan)">${count} Evidence</strong>
+   </div>
+   <div style="margin-top:14px">
+    <button class="btn btn-secondary btn-sm" onclick="viewCase('${escapeHTML(c.id)}')">View Details</button>
+   </div>
+  </article>`;
+ }).join(""):'<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-briefcase"></i><h3>No cases found</h3><p>Create your first investigation case.</p></div>';
+}
+
+function viewCase(id){
+ const c=state.cases.find(x=>x.id===id);
+ if(!c)return;
+ const items=state.evidence.filter(x=>x.caseId===id);
+
+ $("#detailContent").innerHTML=`
+  <div class="case-code">${escapeHTML(c.id)}</div>
+  <h2 style="font:600 20px 'Space Grotesk';margin:10px 0">${escapeHTML(c.title)}</h2>
+  <p style="font-size:11px;color:var(--muted);line-height:1.7">${escapeHTML(c.description||"No description")}</p>
+  <div class="hash">Investigator: ${escapeHTML(c.investigator)}<br>Case Type: ${escapeHTML(c.type)}<br>Created: ${formatDate(c.createdAt)}</div>
+  <h3 style="font-size:12px;margin:22px 0 12px">Associated Evidence (${items.length})</h3>
+  ${items.length?items.map(x=>`
+   <div style="padding:11px;border:1px solid var(--border);border-radius:9px;margin-bottom:8px">
+    <strong style="font-size:11px">${escapeHTML(x.title)}</strong>
+    <small style="display:block;color:var(--muted);margin-top:5px">${escapeHTML(x.id)}</small>
+   </div>`).join(""):'<p style="font-size:11px;color:var(--muted)">No evidence associated with this case.</p>'}
+ `;
+
+ openModal("detailModal");
+}
+
+/* =========================================
+   EVIDENCE DISPLAY
+========================================= */
+
+function getCaseName(id){
+ const c=state.cases.find(x=>x.id===id);
+ return c?c.title:"Unknown Case";
+}
+
+function renderEvidence(){
+ const search=($("#evidenceSearch")?.value||"").toLowerCase();
+ const category=$("#evidenceFilter")?.value||"";
+ const status=$("#evidenceStatus")?.value||"";
+
+ const list=state.evidence.filter(item=>{
+  const match=(item.id+" "+item.title+" "+getCaseName(item.caseId)+" "+item.custodian).toLowerCase().includes(search);
+  return match&&(!category||item.category===category)&&(!status||item.status===status);
+ });
+
+ $("#evidenceCount").textContent=`${list.length} records`;
+
+ $("#evidenceTable").innerHTML=list.length?list.map(item=>`
+  <tr>
+   <td><div class="evidence-name">
+    <div class="file-icon"><i class="fa-solid ${iconFor(item.category)}"></i></div>
+    <div><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.fileName||"Metadata record")}</small></div>
+   </div></td>
+   <td class="id-cell">${escapeHTML(item.id)}</td>
+   <td>${escapeHTML(item.category)}</td>
+   <td>${escapeHTML(item.caseId)}</td>
+   <td>${escapeHTML(item.custodian)}</td>
+   <td>${new Date(item.createdAt).toLocaleDateString()}</td>
+   <td><span class="status ${item.status}">${item.status==="verified"?"Verified":"Flagged"}</span></td>
+   <td><button class="text-link" onclick="viewEvidence('${escapeHTML(item.id)}')">Inspect</button></td>
+  </tr>
+ `).join(""):'<tr><td colspan="8"><div class="empty"><i class="fa-solid fa-folder-open"></i><h3>No evidence records</h3><p>Try changing your filters or registering new evidence.</p></div></td></tr>';
+
+ $("#navEvidence").textContent=state.evidence.length;
+}
+
+function iconFor(category){
+ return ({
+  Document:"fa-file-lines",
+  Image:"fa-image",
+  Video:"fa-video",
+  Audio:"fa-file-audio",
+  Other:"fa-file"
+ })[category]||"fa-file";
+}
+
+function viewEvidence(id){
+ const item=state.evidence.find(x=>x.id===id);
+ if(!item)return;
+
+ const custody=item.custody||[];
+
+ $("#detailContent").innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <span class="case-code">${escapeHTML(item.id)}</span>
+   <span class="status ${item.status}">${escapeHTML(item.status)}</span>
+  </div>
+  <h2 style="font:600 20px 'Space Grotesk';margin:12px 0">${escapeHTML(item.title)}</h2>
+  <p style="font-size:11px;color:var(--muted);line-height:1.7">${escapeHTML(item.description)}</p>
+  <div class="hash">
+   <strong style="color:var(--cyan)">EVIDENCE SHA-256</strong><br>${escapeHTML(item.hash)}
+   <br><br><strong style="color:var(--cyan)">FILE SHA-256</strong><br>${escapeHTML(item.fileDigest)}
+  </div>
+  <div class="form-grid" style="margin-top:17px">
+   <div><small style="color:var(--muted)">CATEGORY</small><p style="font-size:11px;margin-top:5px">${escapeHTML(item.category)}</p></div>
+   <div><small style="color:var(--muted)">CASE</small><p style="font-size:11px;margin-top:5px">${escapeHTML(item.caseId)}</p></div>
+   <div><small style="color:var(--muted)">CUSTODIAN</small><p style="font-size:11px;margin-top:5px">${escapeHTML(item.custodian)}</p></div>
+   <div><small style="color:var(--muted)">OFFICER ID</small><p style="font-size:11px;margin-top:5px">${escapeHTML(item.officerId||"N/A")}</p></div>
+   <div><small style="color:var(--muted)">FILE</small><p style="font-size:11px;margin-top:5px">${escapeHTML(item.fileName||"Not attached")}</p></div>
+   <div><small style="color:var(--muted)">REGISTERED</small><p style="font-size:11px;margin-top:5px">${formatDate(item.createdAt)}</p></div>
+  </div>
+  <div style="border-top:1px solid var(--border);margin-top:20px;padding-top:15px">
+   <h3 style="font-size:12px;margin-bottom:13px">Chain of Custody</h3>
+   ${custody.length?custody.map(c=>`
+    <div class="timeline-item">
+     <div class="timeline-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+     <div class="timeline-content"><strong>${escapeHTML(c.from)} → ${escapeHTML(c.to)}</strong>
+     <p>${escapeHTML(c.notes)}</p><small>${formatDate(c.timestamp)} · ${escapeHTML(c.department)}</small></div>
+    </div>
+   `).join(""):'<p style="font-size:10px;color:var(--muted)">No custody transfers recorded.</p>'}
+  </div>
+  <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">
+   <button class="btn btn-primary btn-sm" onclick="openCustodyModal('${escapeHTML(item.id)}')"><i class="fa-solid fa-arrows-rotate"></i> Transfer Custody</button>
+   <button class="btn btn-secondary btn-sm" onclick="verifyOne('${escapeHTML(item.id)}')"><i class="fa-solid fa-shield"></i> Verify</button>
+  </div>
+ `;
+
+ openModal("detailModal");
+}
+
+function openCustodyModal(id){
+ const item=state.evidence.find(x=>x.id===id);
+ if(!item)return;
+
+ closeModal("detailModal");
+ $("#custodyForm").reset();
+ $("#custodyEvidenceId").value=id;
+ $("#custodyEvidenceName").value=item.title;
+ $("#custodyForm").elements.from.value=item.custodian;
+ openModal("custodyModal");
+}
+
+$("#custodyForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+ const item=state.evidence.find(x=>x.id===data.evidenceId);
+ if(!item)return;
+
+ if(data.from.trim()!==item.custodian){
+  notify("The sender must match the current recorded custodian.","error");
+  return;
+ }
+
+ if(data.to.trim()===item.custodian){
+  notify("Choose a different receiving custodian.","error");
+  return;
+ }
+
+ const transfer={
+  from:data.from.trim(),
+  to:data.to.trim(),
+  department:data.department,
+  officerId:data.officerId.trim(),
+  notes:data.notes.trim(),
+  timestamp:now()
+ };
+
+ item.custody=item.custody||[];
+ item.custody.push(transfer);
+ item.custodian=transfer.to;
+
+ await createBlock("CUSTODY_TRANSFER",{
+  evidenceId:item.id,
+  from:transfer.from,
+  to:transfer.to,
+  department:transfer.department,
+  officerId:transfer.officerId,
+  notes:transfer.notes,
+  timestamp:transfer.timestamp
+ });
+
+ await recordActivity("Custody Transferred",
+  `${item.title} transferred from ${transfer.from} to ${transfer.to}.`,item.id);
+
+ closeModal("custodyModal");
+ renderAll();
+ notify("Custody transfer recorded in the ledger.");
+});
+
+/* =========================================
+   VERIFICATION
+========================================= */
+
+function updateVerifySelect(){
+ const select=$("#verifySelect");
+ const old=select.value;
+ select.innerHTML='<option value="">Select an evidence record</option>'+
+ state.evidence.map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.id)} — ${escapeHTML(x.title)}</option>`).join("");
+ if(state.evidence.some(x=>x.id===old))select.value=old;
+}
+
+async function verifySelected(){
+ const id=$("#verifySelect").value;
+ if(!id){notify("Select an evidence record first.","error");return;}
+ await verifyOne(id,true);
+}
+
+async function verifyOne(id,show=true){
+ const item=state.evidence.find(x=>x.id===id);
+ if(!item)return;
+
+ const result=await validateEvidence(item);
+
+ item.status=result.valid?"verified":"flagged";
+ save();
+
+ if(show){
+  const box=$("#verifyResult");
+  box.className="verify-result show "+(result.valid?"good":"bad");
+  box.innerHTML=`
+   <div class="result-title">${result.valid?"✓ Evidence Integrity Confirmed":"⚠ Integrity Mismatch Detected"}</div>
+   <p>${result.valid
+    ?"The current metadata hash matches the originally registered SHA-256 digest."
+    :"The current metadata does not match the stored evidence digest. The record requires further review."}</p>
+   <div class="hash">Evidence ID: ${escapeHTML(item.id)}<br>Stored: ${escapeHTML(shortHash(result.actual))}<br>Calculated: ${escapeHTML(shortHash(result.expected))}</div>
+  `;
+ }
+
+ renderAll();
+ return result;
+}
+
+async function verifyLedger(){
+ const result=await validateLedger();
+
+ const title=$("#integrityTitle");
+ const message=$("#integrityText");
+
+ if(result.valid){
+  if(title)title.textContent="Cryptographic chain verified";
+  if(message)message.textContent=`All ${state.blocks.length} ledger blocks passed the local hash-link checks.`;
+  const box=$("#verifyResult");
+  if(box&&$("#verify").classList.contains("active")){
+   box.className="verify-result show good";
+   box.innerHTML=`<div class="result-title">✓ Ledger Integrity Confirmed</div><p>All ${state.blocks.length} blocks passed verification. Block hashes and previous-hash references match their calculated values.</p>`;
+  }
+  notify("Ledger verification successful.");
+ }else{
+  if(title)title.textContent="Ledger integrity warning";
+  if(message)message.textContent=`Mismatch detected at block ${result.index}.`;
+  const box=$("#verifyResult");
+  if(box&&$("#verify").classList.contains("active")){
+   box.className="verify-result show bad";
+   box.innerHTML=`<div class="result-title">⚠ Ledger Mismatch</div><p>Block ${result.index}: ${escapeHTML(result.reason)}.</p>`;
+  }
+  notify("Ledger integrity mismatch detected.","error");
+ }
+
+ return result;
+}
+
+/* =========================================
+   BLOCK EXPLORER
+========================================= */
+
+function renderLedger(){
+ $("#ledgerCount").textContent=state.blocks.length;
+
+ $("#ledgerGrid").innerHTML=state.blocks.length
+ ? [...state.blocks].reverse().map(block=>`
+  <article class="block-card">
+   <div class="block-top">
+    <span class="block-number">BLOCK #${String(block.index).padStart(4,"0")}</span>
+    <span class="status verified">${escapeHTML(block.type.replaceAll("_"," "))}</span>
+   </div>
+   <p>Block ID: ${escapeHTML(block.id)}</p>
+   <p>Timestamp: ${formatDate(block.timestamp)}</p>
+   <div class="hash"><strong>BLOCK HASH</strong><br>${escapeHTML(block.hash)}<br><br><strong>PREVIOUS HASH</strong><br>${escapeHTML(block.previousHash)}</div>
+   <div class="block-meta"><span>SHA-256</span><span>${escapeHTML(block.id)}</span></div>
+  </article>
+ `).join("")
+ :'<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-link"></i><h3>No blocks yet</h3><p>New system activities will create ledger entries.</p></div>';
+}
+
+/* =========================================
+   ACTIVITY DISPLAY
+========================================= */
+
+function activityIcon(action){
+ if(action.includes("Evidence"))return "fa-file-shield";
+ if(action.includes("Transfer"))return "fa-arrows-rotate";
+ if(action.includes("Case"))return "fa-briefcase";
+ return "fa-shield-halved";
+}
+
+function renderActivity(){
+ const search=($("#activitySearch")?.value||"").toLowerCase();
+ const items=state.activities.filter(x=>
+  (x.action+" "+x.description+" "+x.reference).toLowerCase().includes(search)
+ );
+
+ const html=items.map(item=>`
+  <div class="timeline-item">
+   <div class="timeline-icon"><i class="fa-solid ${activityIcon(item.action)}"></i></div>
+   <div class="timeline-content">
+    <strong>${escapeHTML(item.action)}</strong>
+    <p>${escapeHTML(item.description)}</p>
+    <small>${formatDate(item.timestamp)} · ${escapeHTML(item.reference)}</small>
+   </div>
+  </div>
+ `).join("");
+
+ $("#activityTimeline").innerHTML=html||'<div class="empty"><i class="fa-solid fa-clock"></i><h3>No activities found</h3><p>There are no matching audit records.</p></div>';
+
+ const recent=state.activities.slice(0,5);
+ $("#recentActivity").innerHTML=recent.length?recent.map(item=>`
+  <div class="activity">
+   <div class="activity-icon" style="background:#1a3450;color:var(--cyan)"><i class="fa-solid ${activityIcon(item.action)}"></i></div>
+   <div class="activity-info"><strong>${escapeHTML(item.action)}</strong><p>${escapeHTML(item.description)}</p><time>${formatDate(item.timestamp)}</time></div>
+  </div>
+ `).join(""):'<div class="empty"><p>No recent activity.</p></div>';
+}
+
+/* =========================================
+   DASHBOARD & CHART
+========================================= */
+
+function renderDashboard(){
+ $("#statEvidence").textContent=state.evidence.length;
+ $("#statVerified").textContent=state.evidence.filter(x=>x.status==="verified").length;
+ $("#statBlocks").textContent=state.blocks.length;
+ $("#statCases").textContent=state.cases.length;
+
+ const recent=state.evidence.slice(0,5);
+
+ $("#dashboardTable").innerHTML=recent.length?recent.map(item=>`
+  <tr>
+   <td><div class="evidence-name"><div class="file-icon"><i class="fa-solid ${iconFor(item.category)}"></i></div><strong>${escapeHTML(item.title)}</strong></div></td>
+   <td class="id-cell">${escapeHTML(item.id)}</td>
+   <td>${escapeHTML(item.caseId)}</td>
+   <td>${escapeHTML(item.custodian)}</td>
+   <td><span class="status ${item.status}">${item.status}</span></td>
+   <td><button class="text-link" onclick="viewEvidence('${escapeHTML(item.id)}')">Inspect</button></td>
+  </tr>
+ `).join(""):'<tr><td colspan="6"><div class="empty"><h3>No evidence registered</h3><p>Register your first evidence record.</p></div></td></tr>';
+
+ $("#navEvidence").textContent=state.evidence.length;
+}
+
+function drawChart(){
+ const canvas=$("#analyticsChart");
+ if(!canvas)return;
+
+ const rect=canvas.getBoundingClientRect();
+ if(rect.width===0)return;
+
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=rect.width*dpr;
+ canvas.height=rect.height*dpr;
+
+ const ctx=canvas.getContext("2d");
+ ctx.scale(dpr,dpr);
+
+ const w=rect.width,h=rect.height;
+ const left=30,right=12,top=13,bottom=30;
+ const plotW=w-left-right,plotH=h-top-bottom;
+
+ const days=Array.from({length:7},(_,i)=>{
+  const date=new Date();
+  date.setDate(date.getDate()-(6-i));
+  return date;
+ });
+
+ const values=days.map(date=>{
+  return state.evidence.filter(item=>{
+   const d=new Date(item.createdAt);
+   return d.toDateString()===date.toDateString();
+  }).length;
+ });
+
+ const max=Math.max(4,...values);
+ const points=values.map((value,i)=>({
+  x:left+(plotW/(values.length-1))*i,
+  y:top+plotH-(value/max)*plotH
+ }));
+
+ ctx.font="10px DM Sans";
+ ctx.fillStyle="#71839b";
+ ctx.strokeStyle="rgba(148,163,184,.12)";
+ ctx.lineWidth=1;
+
+ for(let i=0;i<=4;i++){
+  const y=top+plotH*i/4;
+  ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+  ctx.fillText(String(Math.round(max*(1-i/4))),3,y+3);
+ }
+
+ const gradient=ctx.createLinearGradient(0,top,0,h);
+ gradient.addColorStop(0,"rgba(56,217,209,.28)");
+ gradient.addColorStop(1,"rgba(56,217,209,0)");
+
+ ctx.beginPath();
+ ctx.moveTo(points[0].x,top+plotH);
+ points.forEach(p=>ctx.lineTo(p.x,p.y));
+ ctx.lineTo(points[points.length-1].x,top+plotH);
+ ctx.closePath();
+ ctx.fillStyle=gradient;ctx.fill();
+
+ ctx.beginPath();
+ points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ ctx.strokeStyle="#38d9d1";ctx.lineWidth=2.5;ctx.stroke();
+
+ points.forEach((p,i)=>{
+  ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);
+  ctx.fillStyle="#38d9d1";ctx.fill();
+  ctx.strokeStyle="#142335";ctx.lineWidth=2;ctx.stroke();
+
+  ctx.fillStyle="#8192a9";
+  ctx.textAlign="center";
+  ctx.fillText(days[i].toLocaleDateString("en-US",{weekday:"short"}),p.x,h-8);
+ });
+}
+
+function renderAll(){
+ renderDashboard();
+ renderEvidence();
+ renderCases();
+ renderLedger();
+ renderActivity();
+ updateCaseSelect();
+ updateVerifySelect();
+ drawChart();
+}
+
+/* =========================================
+   SEARCH & FILTERS
+========================================= */
+
+$("#evidenceSearch").addEventListener("input",renderEvidence);
+$("#evidenceFilter").addEventListener("change",renderEvidence);
+$("#evidenceStatus").addEventListener("change",renderEvidence);
+$("#caseSearch").addEventListener("input",renderCases);
+$("#activitySearch").addEventListener("input",renderActivity);
+
+window.addEventListener("resize",()=>{
+ if($("#dashboard").classList.contains("active"))drawChart();
+});
+
+/* =========================================
+   EXPORT & RESET
+========================================= */
+
+function exportData(){
+ const data={
+  application:"EvidenceChain",
+  exportDate:now(),
+  note:"Browser-based demonstration data. This export is not a certified legal evidence record.",
+  ...state
+ };
+
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="EvidenceChain-Records-"+new Date().toISOString().slice(0,10)+".json";
+ a.click();
+ URL.revokeObjectURL(url);
+ notify("Records exported successfully.");
+}
+
+$("#exportBtn").addEventListener("click",exportData);
+
+$("#resetBtn").addEventListener("click",async()=>{
+ if(!confirm("Reset all EvidenceChain demo records? This cannot be undone."))return;
+
+ localStorage.removeItem(STORAGE_KEY);
+
+ state.cases=[];
+ state.evidence=[];
+ state.blocks=[];
+ state.activities=[];
+
+ await initializeDemo();
+ renderAll();
+ navigate("dashboard");
+ notify("Demo records have been reset.");
+});
+
+/* =========================================
+   APPLICATION STARTUP
+========================================= */
+
+async function startApplication(){
+ $("#topDate").textContent=new Date().toLocaleDateString("en-US",{
+  weekday:"short",month:"short",day:"numeric",year:"numeric"
+ });
+
+ await initializeDemo();
+ renderAll();
+
+ const result=await validateLedger();
+
+ if(result.valid){
+  $("#integrityTitle").textContent="Cryptographic chain verified";
+  $("#integrityText").textContent=`All ${state.blocks.length} local ledger blocks passed validation.`;
+ }else{
+  $("#integrityTitle").textContent="Ledger integrity warning";
+  $("#integrityText").textContent=`Block ${result.index} requires investigation.`;
+ }
+}
+
+startApplication().catch(error=>{
+ console.error("Application startup error:",error);
+ notify("Application initialization failed.","error");
+});
+
+</script>
+</body>
+</html>
